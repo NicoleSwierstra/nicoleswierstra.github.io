@@ -10,6 +10,7 @@
         <a href="index.html" class="logo">Nicole Swierstra</a>
         <div class="header-right">
             <a href="Portfolio.html">Portfolio</a>
+            <a href="blog.html">Blog</a>
         </div>
         </div>
     </div>
@@ -17,12 +18,13 @@
     <div class="contents" id="sidebar">
         <h3>Contents: </h3>
         <a href="#proj_fsae" class="major">FSAE Projects</a><br>
-        <a href="#proj_fsae_1" class="minor">- V66 VCU</a><br>
-        <a href="#proj_fsae_2" class="minor">- V66 Dash</a><br>
+        <a href="#proj_fsae_1" class="minor">- V68 dash</a><br>
+        <a href="#proj_fsae_2" class="minor">- Laptime Simulator</a><br>
         <a href="#proj_fsae_3" class="minor">- V67 VCU</a><br>
-        <a href="#proj_fsae_4" class="minor">- Laptime Simulator</a><br>
-        <a href="#proj_fsae_5" class="minor">- BMS Restoration</a><br>
-        <a href="#proj_fsae_6" class="minor">- Minor Projects</a><br>
+        <a href="#proj_fsae_4" class="minor">- V66 Dash</a><br>
+        <a href="#proj_fsae_5" class="minor">- V66 VCU</a><br>
+        <a href="#proj_fsae_6" class="minor">- BMS Restoration</a><br>
+        <a href="#proj_fsae_7" class="minor">- Minor Projects</a><br>
         <br><br>
         <a href="#proj_asl" class="major">ASL Projects</a><br>
         <a href="#proj_asl_1" class="minor">- Embedded proj</a><br>
@@ -37,6 +39,7 @@
     <script src='https://git.io/glm-js.min.js'></script>
     <script type="module" src="src/hellotriangle.js"></script>
     <canvas width = 600px height = 480px id = "my_Canvas"></canvas>
+
     <body>
         <div style="max-width: 1000px; margin:auto;">
         <div style="margin-bottom: 80vh; opacity: 0%; background-color: transparent;" id="sep">
@@ -61,11 +64,147 @@
                 Formula SAE is an annual competition put on by SAE international for students. 
                 The goal is to build a formula style car that performs well in various events, measuring both the car's performance and design.
                 <br><br>
-                I joined WWU's Formula SAE team in 2023, for the V66 year car, and worked as a general low-voltage member.
+                I joined WWU's Formula SAE team in 2023, for the V66 year car, and worked as a general low-voltage member. I am now, in 2026-7 year, our Data and Sims 'steward' but am still very involved in other projects and am our main software developer.
             </p>
-           
+            
+            <div style="width: 100%;" id="proj_fsae_1">
+                <h2 class="full-paragraph">
+                    V68 Dashboard
+                </h2>
+                <div class="full-paragraph">
+                    The V68 dashboard was designed in altium (by me) and uses a raspberry pi cm4. I found the brightest, largest display that could fit on the car so that people could actually see it. Will write more about this soon.
+                </div>
+                <figure style="width: 80%; display: block; margin-left: auto; margin-right: auto;">
+                    <img src="res/v68-dsah-timing.jpg" style="width: 100%; display: block;">
+                    <figcaption>The dash during our first integration test.</figcaption>
+                </figure>
+                <figure style="width: 80%; display: block; margin-left: auto; margin-right: auto;">
+                    <video src="res/v68-dash-loading.MOV" style="width: 100%; display: block;" autoplay loop muted></video>
+                    <figcaption>The loading screen animation. I have a style ig.</figcaption>
+                </figure>
+            </div>
+
+            <div style="width: 100%;" id="proj_fsae_2">
+                <h2 class="full-paragraph">
+                    Laptime Simulator and Digital Double
+                </h2>
+                <figure style="width: 80%; display: block; margin-left: auto; margin-right: auto;">
+                    <img src="res/V66-LAPTIMESIM.png" style="width: 100%; display: block;">
+                    <figcaption>A full run of the 2024 fsae electric track in the simulator. Black dots represent brake points and the color represents speed.</figcaption>
+                </figure>
+                <div class="full-paragraph">
+                    In order to optimize the design of the FSAE car, we as a team need to be able to simulate the way that the car works on track.
+                    To do this, a kinematic model of the car's dynamics was created in python.
+                    <br><br>
+                    It's score was compared with scores from previous years.
+                    <br><br>
+                    More will be written about this soon as I am moving the model to simulink for controls validation. We have already validated some modules from v68's vcu code in simulink, like the wheelspeed sensor observers.
+                </div>
+            </div>
+
+            <div style="width: 100%;" id="proj_fsae_3">
+                <h2 class="full-paragraph">
+                    Viking 67 VCU (2024-)
+                </h2>
+                <figure class="centerImage">
+                    <img src="res/V67LinuxStmPCB.png" style="width: 100%; display: block;">
+                    <figcaption>Early Design for the V67 VCU</figcaption>
+                </figure>
+                <div class="full-paragraph">
+                    The V67 VCU was origionally an ASMP board with a linux system sitting on top of a real time subsystem. 
+                    After reevaluating our team's goals, and realizing that without me on the team it would be kind of impossible to maintain; 
+                    we switched back to a microcontroller design, but implementing the stm32h5 to give ourselves more performance overhead.
+                    <br><br>
+                </div>
+                <div class = "full-width">
+                    <figure class="leftImage">
+                        <video src="res/workingVCU2.mov" style="width: 100%; display: block;" autoplay loop muted></video>
+                        <figcaption>V67's vcu testing</figcaption>
+                    </figure>
+                    <div class="right-paragraph">
+                        <br>
+                        While it worked well v66 year to have one person write all of the code and drivers from scratch, this model is probably unsustainable (at some point I will graduate). 
+                        Therefore, one of our goals for v67 was having a certain percentage of code written by new members. 
+                        To help accomplish this goal, we split up the codebase into modules that could be assigned to new members, and changed our process.
+                        <br><br>
+                    </div>
+                </div>
+                <div class = "full-width">
+                    <div class="left-paragraph">
+                        <br>
+                        Another goal for v67's VCU was proper validation. v66's codebase was messy and was in a constant state of revision, with other members of the team not knowing or understanding it's behavior.
+                        It also had strange edge cases and quirks that weren't obvious to anyone who weren't familiar with the codebase. 
+                        <br><br>
+                    </div>
+                    <figure class="rightImage">
+                        <img src="res/codeCertification.png" style="width: 100%; display: block;"></img>
+                        <figcaption>The certification spreadsheet</figcaption>
+                    </figure>
+                </div>
+                <div class="full-paragraph">
+                    Therefore, while I was mentoring new members on how to write code, I also came up with a method for both communicating and verifying all behavior to other members of the electronics team, a big excel spreadsheet.
+                    This came with the added benifit of being a resource that new members could look at to understand all of the necessary behavior that the VCU should do.
+                    <br><br>
+                    I am quite proud of the codebase. You can find it <a href="https://github.com/wwuracingGH/v67-vcu">here</a>. 
+                </div>
+            </div>
+
+
+            <div style="width: 100%; margin-bottom: 20pt;" id="proj_fsae_4">
+                <h2 class="full-paragraph">
+                    Viking 66 Dash (2023-2024) 
+                </h2>
+               <div class="full-width">
+                    <div class="left-paragraph">
+                        The first project I did on the Formula SAE team.
+                        Origionally starting out as a project on a Teensy, 
+                        the plan was to design a module that would sit on the can bus and display state to the driver and communicate with the vcu. 
+                        <br><br> It started as a prototype with a cheap LCD, but quickly grew in scope
+                        <br>
+                    </div>
+                    <figure class="rightImage">
+                        <video src="res/RotatesYourCar.mov" style="width: 100%; display: block;" autoplay loop muted></video>
+                        <figcaption>Very early dash prototype</figcaption>
+                    </figure>
+                </div> 
+                <div class="full-width">
+                    <figure class="leftImage">
+                        <img src="res/V66-DASH-PROTOTYPE.png" style="width: 100%; display: block;">
+                        <figcaption>6th version of the dash in altium</figcaption>
+                    </figure>
+                    <div class="right-paragraph">
+                        After half a dozen iterations, it was clear that the scope had balooned too much to continue to be an FSAE project, and it was shelved for the V66 year car.
+                        I continued to work on it to validate that my design worked.
+                        <br><br>
+                        In the 6th iteration, the chunky dot matrix module was swapped for a proper screen, and the teensy was swapped for an STM U5
+                    </div>
+                </div>
+                <div class="full-width">
+                    <div class="left-paragraph">
+                        The super locked down graphics module on the STM32U5 turned out to be more trouble than it was worth, and the dash never got implemented to the car.
+                        The testing did end up giving valuble insight for future projects 
+                        <br><br>
+                    </div>
+                    <figure class="rightImage">
+                        <img src="res/V66-DASH-PROTOTYPE-FULL.png" style="width: 100%; display: block;">
+                        <figcaption>6th version of the dash, assembled</figcaption>
+                        
+                    </figure>
+                </div>
+                <div class="full-width" style="display: flex">
+                    <figure style="width: 30%; margin-left: 5%; float:left; display: block;">
+                        <img src="res/V66-DASH-PROTOTYPE-SCALE.png" style="width:100%; display: inline;">
+                        <figcaption>6th version of the dash, with quarter for scale</figcaption> 
+                    </figure>
+                    <figure style="width: 55%; margin-right: 5%; float:right; display: block;">
+                        <img src="res/V66-DashFrontDesign.png" style="width: 100%;">
+                        <figcaption>Dash enclosure design</figcaption> 
+                    </figure>
+                </div>
+            </div>
+            
             <div style="margin-bottom:20pt">
-                <h2 class="full-paragraph" id="proj_fsae_1">
+                <h2 class="full-paragraph" id="proj_fsae_5">
                     Viking 66 VCU OS (2023-)
                 </h2>
                 <figure class="centerImage">
@@ -127,130 +266,11 @@
                         While I couldn't personally attend competition, and the car didn't pass tech for unrelated reasons, the code ended up working without a hitch
                     </div>
                 </div>
-
             </div>
 
-            <div style="width: 100%; margin-bottom: 20pt;" id="proj_fsae_2">
-                <h2 class="full-paragraph">
-                    Viking 66 Dash (2023-2024) 
-                </h2>
-               <div class="full-width">
-                    <div class="left-paragraph">
-                        The first project I did on the Formula SAE team.
-                        Origionally starting out as a project on a Teensy, 
-                        the plan was to design a module that would sit on the can bus and display state to the driver and communicate with the vcu. 
-                        <br><br> It started as a prototype with a cheap LCD, but quickly grew in scope
-                        <br>
-                    </div>
-                    <figure class="rightImage">
-                        <video src="res/RotatesYourCar.mov" style="width: 100%; display: block;" autoplay loop muted></video>
-                        <figcaption>Very early dash prototype</figcaption>
-                    </figure>
-                </div> 
-                <div class="full-width">
-                    <figure class="leftImage">
-                        <img src="res/V66-DASH-PROTOTYPE.png" style="width: 100%; display: block;">
-                        <figcaption>6th version of the dash in altium</figcaption>
-                    </figure>
-                    <div class="right-paragraph">
-                        After half a dozen iterations, it was clear that the scope had balooned too much to continue to be an FSAE project, and it was shelved for the V66 year car.
-                        I continued to work on it to validate that my design worked.
-                        <br><br>
-                        In the 6th iteration, the chunky dot matrix module was swapped for a proper screen, and the teensy was swapped for an STM U5
-                    </div>
-                </div>
-                <div class="full-width">
-                    <div class="left-paragraph">
-                        The super locked down graphics module on the STM32U5 turned out to be more trouble than it was worth, and the dash never got implemented to the car.
-                        The testing did end up giving valuble insight for future projects 
-                        <br><br>
-                    </div>
-                    <figure class="rightImage">
-                        <img src="res/V66-DASH-PROTOTYPE-FULL.png" style="width: 100%; display: block;">
-                        <figcaption>6th version of the dash, assembled</figcaption>
-                        
-                    </figure>
-                </div>
-                <div class="full-width" style="display: flex">
-                    <figure style="width: 30%; margin-left: 5%; float:left; display: block;">
-                        <img src="res/V66-DASH-PROTOTYPE-SCALE.png" style="width:100%; display: inline;">
-                        <figcaption>6th version of the dash, with quarter for scale</figcaption> 
-                    </figure>
-                    <figure style="width: 55%; margin-right: 5%; float:right; display: block;">
-                        <img src="res/V66-DashFrontDesign.png" style="width: 100%;">
-                        <figcaption>Dash enclosure design</figcaption> 
-                    </figure>
-                </div>
-            </div>
-            
-            <div style="width: 100%;" id="proj_fsae_3">
-                <h2 class="full-paragraph">
-                    Viking 67 VCU (2024-)
-                </h2>
-                <figure class="centerImage">
-                    <img src="res/V67LinuxStmPCB.png" style="width: 100%; display: block;">
-                    <figcaption>Early Design for the V67 VCU</figcaption>
-                </figure>
-                <div class="full-paragraph">
-                    The V67 VCU was origionally an ASMP board with a linux system sitting on top of a real time subsystem. 
-                    After reevaluating our team's goals, and realizing that without me on the team it would be kind of impossible to maintain; 
-                    we switched back to a microcontroller design, but implementing the stm32h5 to give ourselves more performance overhead.
-                    <br><br>
-                </div>
-                <div class = "full-width">
-                    <figure class="leftImage">
-                        <video src="res/workingVCU2.mov" style="width: 100%; display: block;" autoplay loop muted></video>
-                        <figcaption>V67's vcu testing</figcaption>
-                    </figure>
-                    <div class="right-paragraph">
-                        <br>
-                        While it worked well v66 year to have one person write all of the code and drivers from scratch, this model is probably unsustainable (at some point I will graduate). 
-                        Therefore, one of our goals for v67 was having a certain percentage of code written by new members. 
-                        To help accomplish this goal, we split up the codebase into modules that could be assigned to new members, and changed our process.
-                        <br><br>
-                    </div>
-                </div>
-                <div class = "full-width">
-                    <div class="left-paragraph">
-                        <br>
-                        Another goal for v67's VCU was proper validation. v66's codebase was messy and was in a constant state of revision, with other members of the team not knowing or understanding it's behavior.
-                        It also had strange edge cases and quirks that weren't obvious to anyone who weren't familiar with the codebase. 
-                        <br><br>
-                    </div>
-                    <figure class="rightImage">
-                        <img src="res/codeCertification.png" style="width: 100%; display: block;"></img>
-                        <figcaption>The certification spreadsheet</figcaption>
-                    </figure>
-                </div>
-                <div class="full-paragraph">
-                    Therefore, while I was mentoring new members on how to write code, I also came up with a method for both communicating and verifying all behavior to other members of the electronics team, a big excel spreadsheet.
-                    This came with the added benifit of being a resource that new members could look at to understand all of the necessary behavior that the VCU should do.
-                    <br><br>
-                    I am quite proud of the codebase. You can find it <a href="https://github.com/wwuracingGH/v67-vcu">here</a>. 
-                </div>
-            </div>
 
-            <div style="width: 100%;" id="proj_fsae_4">
-                <h2 class="full-paragraph">
-                    Laptime Simulator and Digital Double
-                </h2>
-                <figure style="width: 80%; display: block; margin-left: auto; margin-right: auto;">
-                    <img src="res/V66-LAPTIMESIM.png" style="width: 100%; display: block;">
-                    <figcaption>A full run of the 2024 fsae electric track in the simulator. Black dots represent brake points and the color represents speed.</figcaption>
-                </figure>
-                <div class="full-paragraph">
-                    In order to optimize the design of the FSAE car, we as a team need to be able to simulate the way that the car works on track.
-                    To do this, a kinematic model of the car's dynamics is created.
-                    <br><br>
-                    We can then use this model to figure out what the fastest lap around a track might be, by formulating an optimal control problem that places copies of the control vector (along with a seperate axis for offset from the track's centerline) for the car at equally spaced points along the track.
-                    An interior point method, like matlab's IPOPT, can be used to optimize the car's trajectory.
-                    We can then use this data to approximate how changing parameters on the car will effect the car's performance in dynamic events.
-                    <br><br>
-                    Unfortunately, it was determined that using a prebuilt simulator, openlap, was a better fit for our team and it's goals. The dynamic model of the car lives on, in the form of a real time model on the VCU for traction control.
-                </div>
-            </div>
 
-            <div style="width: 100%;" id="proj_fsae_5">
+            <div style="width: 100%;" id="proj_fsae_6">
                 <h2 class="full-paragraph">
                     V66 BMS restoration
                 </h2>
@@ -289,7 +309,7 @@
             </div>
 
             <div style="width:100%;">
-                <h2 class="full-paragraph" id="proj_fsae_6">
+                <h2 class="full-paragraph" id="proj_fsae_7">
                     Minor Projects
                 </h2>
                 <div class="full-paragraph">
